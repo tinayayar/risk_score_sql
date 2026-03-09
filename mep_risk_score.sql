@@ -157,6 +157,7 @@ left join historical_percentiles p
 	on sc.building_type = p.building_type
 order by d.pt_sc_date desc, d.warehouse
 )
+-- testing testing testing
 select date(pt_sc_date) as report_date,
        warehouse,
        region,
