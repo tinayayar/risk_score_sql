@@ -22,10 +22,10 @@ WITH sc_info AS
 		, floor.zone_status
         , floor.drive_type
         , s.go_live_date
-	from ar_metadata.zones_v3_prod_v as floor
-	join ar_metadata.warehouses_v3_prod_v  as wh
+	from "andes"."ar-performance-n-insights.common_zone_metadata" as floor
+	join "andes"."ar-performance-n-insights.common_warehouse_metadata"  as wh
 		on floor.warehouse =wh.warehouse
-	left join pni_tables.site_go_live_date s on s.site = wh.warehouse
+	left join "andes"."ar-performance-n-insights.site_go_live_date" s on s.site = wh.warehouse
     where
     	zone_status = 'LIVE'
     	and zone_type in ('AGPACKAGESORT', 'AHPACKAGESORT', 'XDPACKAGESORT','GFPACKAGESORT',
@@ -39,12 +39,12 @@ replacement as
 	 	pt_event_date
 	 	, site
 	 	, area
-	 	, eventguid
-	 	, json_extract_scalar(cast(payload as json),'$.priority') as priority
-	 	, json_extract_scalar(cast(payload as json),'$.id') as device_id
-	 	, json_extract_scalar(cast(payload as json),'$.message') as replacement
-	 from ardl_common_prodna.ar_hw_services_alarms_v
-	 where json_extract_scalar(cast(device as json),'$.devicetype') = 'FIDUCIAL'
+	 	, event_guid
+	 	, payload_priority as priority
+	 	, device_id
+	 	, payload_message as replacement
+	 from "andes"."bads.hw_services_alarms_silver"
+	 where device_type = 'FIDUCIAL'
 	 	and pt_event_date >= current_date - interval '90' day
 	),
 
@@ -79,12 +79,12 @@ historical_replacement as
 	 	pt_event_date
 	 	, site
 	 	, area
-	 	, eventguid
-	 	, json_extract_scalar(cast(payload as json),'$.priority') as priority
-	 	, json_extract_scalar(cast(payload as json),'$.id') as device_id
-	 	, json_extract_scalar(cast(payload as json),'$.message') as replacement
-	 from ardl_common_prodna.ar_hw_services_alarms_v
-	 where json_extract_scalar(cast(device as json),'$.devicetype') = 'FIDUCIAL'
+	 	, event_guid
+	 	, payload_priority as priority
+	 	, device_id
+	 	, payload_message as replacement
+	 from "andes"."bads.hw_services_alarms_silver"
+	 where device_type = 'FIDUCIAL'
 	 	and year(pt_event_date) = year(current_date) - 1
 	),
 
