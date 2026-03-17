@@ -46,7 +46,7 @@ daily_site_srbrs_dur as
 	 		when sum(srbrs_count) > 0 then (sum(total_srbrs_duration) / 60.0) / sum(srbrs_count)
 	 		else 0
 	 	  end as avg_srbrs_dur_min
-	 from pni_tables.sc_hourly_srbrs_metrics_v
+	 from "andes"."ar-performance-n-insights.sc_hourly_srbrs_metrics"
 	 where pt_sc_date >= current_date - interval '90' day
 	 	and productive_hr = 1
 	 group by 1, 2
@@ -67,7 +67,7 @@ historical_srbrs_dur as
 	 		when sum(h.srbrs_count) > 0 then (sum(h.total_srbrs_duration) / 60.0) / sum(h.srbrs_count)
 	 		else 0
 	 	  end as avg_srbrs_dur_min
-	 from pni_tables.sc_hourly_srbrs_metrics_v h
+	 from "andes"."ar-performance-n-insights.sc_hourly_srbrs_metrics" h
 	 left join (select distinct site, building_type from sc_info) sc
 	 	on h.building = sc.site
 	 where year(h.pt_sc_date) = year(current_date) - 1
