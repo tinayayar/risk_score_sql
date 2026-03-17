@@ -45,7 +45,7 @@ daily_site_andon as
 	 		when count(distinct eventGuid) > 0 then sum(((lastUpdatedTime - createTime)/1000)/60) / count(distinct eventGuid)
 	 		else 0
 	 	  end as avg_andon_dur
-	 from "andes"."ar-performance-n-insights.ardl_common_prod__rv_aras_andons_pii_safe_all" adn1
+	 from "andes"."ar-performance-n-insights.ardl_common_prod__rv_aras_andons" adn1
 	 join sc_info
 	 	on sc_info.kiva_system_key = 'AMZN'||':'||adn1.site||':'||adn1.area
 	 where adn1.priority = 'HIGH' 
@@ -68,7 +68,7 @@ historical_andon as
 	 		when count(distinct eventGuid) > 0 then sum(((lastUpdatedTime - createTime)/1000.00)/60.00) / (1.00*count(distinct eventGuid))
 	 		else 0
 	 	  end as avg_andon_dur
-	 from "andes"."ar-performance-n-insights.ardl_common_prod__rv_aras_andons_pii_safe_all" adn1
+	 from "andes"."ar-performance-n-insights.ardl_common_prod__rv_aras_andons" adn1
 	 join sc_info sc
 	 	on sc.kiva_system_key = 'AMZN'||':'||adn1.site||':'||adn1.area
 	 where adn1.priority = 'HIGH' 
